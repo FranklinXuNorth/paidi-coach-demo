@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paidi｜教练的一周</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142f35;
+      --muted: #476067;
+      --paper: #f5f4ed;
+      --white: #fffefa;
+      --line: #d5ded7;
+      --teal: #0d5057;
+      --mint: #e0eee7;
+      --gold: #f4e6bf;
+      --red: #862e26;
+      --rose: #f7e9e4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif; }
+    h1, h2, p, figure, ol, ul { margin: 0; }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #238287; outline-offset: 4px; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+    .mast { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 800; letter-spacing: -.035em; }
+    .mark { display: grid; place-items: center; width: 28px; aspect-ratio: 1; border-radius: 8px; background: var(--red); color: white; font-size: 15px; }
+    .subtitle { color: var(--muted); font-size: 13px; }
+    .hero { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(22px, 5vw, 76px); align-items: center; padding: clamp(22px, 5vw, 58px); border-radius: 22px; background: #103d43; color: #fffefa; }
+    .hero h1 { font-family: "Songti SC", "SimSun", serif; font-size: clamp(34px, 6vw, 62px); line-height: 1.08; letter-spacing: -.045em; }
+    .hero p { color: #daede6; margin-top: 14px; }
+    .month { padding: 16px 18px 18px; background: #194c50; border: 1px solid #537b7a; border-radius: 14px; }
+    .month figcaption { font-size: 13px; font-weight: 700; color: #deeee8; }
+    .months { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; gap: 8px; padding: 10px 0; }
+    .months li { padding: 3px 4px; text-align: center; font-weight: 800; background: #103d43; border: 1px solid #7ca29e; border-radius: 6px; }
+    .months li[aria-current] { background: var(--gold); color: #332b17; border-color: var(--gold); }
+    .month strong { display: block; font-size: clamp(15px, 2vw, 19px); }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-block: 16px 20px; font-size: 13px; }
+    .jump a { min-height: 30px; display: inline-flex; align-items: center; }
+    .flow { list-style: none; padding: 0; position: relative; }
+    .flow::before { content: ""; position: absolute; left: 132px; inset-block: 22px 25px; width: 2px; background: #a9c5b8; }
+    .step { display: grid; grid-template-columns: 112px 28px minmax(0, 1fr); align-items: start; column-gap: 8px; padding-block: 7px 12px; scroll-margin-top: 16px; }
+    .when { padding-top: 16px; text-align: right; font-weight: 800; }
+    .when small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .dot { position: relative; z-index: 1; justify-self: center; margin-top: 23px; width: 14px; height: 14px; border: 3px solid var(--teal); border-radius: 50%; background: var(--white); }
+    .step:last-child .dot { background: var(--teal); }
+    .card { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 15px; padding: clamp(14px, 2.8vw, 24px); }
+    .card h2 { font-size: clamp(20px, 3vw, 26px); line-height: 1.25; }
+    .card h2 + p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .visual { margin-top: 14px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .tile { padding: 9px 11px; border-radius: 8px; background: var(--mint); font-size: 14px; }
+    .tile small, .preview small { display: block; color: var(--muted); font-size: 12px; }
+    .tag { display: inline-block; border-radius: 4px; padding: 1px 6px; font-size: 12px; font-weight: 750; line-height: 1.6; }
+    .ai { background: var(--mint); color: #164740; }
+    .coach { background: var(--gold); color: #533d19; }
+    .auto { background: #e7eaeb; color: #354b58; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .split > div { border-radius: 8px; background: #f0f3ef; padding: 10px 12px; font-size: 14px; }
+    .split p { margin-top: 4px; }
+    .spacer { margin-top: 10px; }
+    details { font-size: 14px; }
+    summary { width: fit-content; max-width: 100%; color: var(--teal); font-weight: 700; cursor: pointer; padding-block: 5px; }
+    details p { padding-top: 4px; color: var(--muted); }
+    .preview { margin-top: 12px; padding: 10px 12px; background: var(--mint); border-radius: 8px; }
+    .preview strong { display: block; margin-bottom: 6px; }
+    .preview-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; list-style: none; padding: 0; }
+    .preview-list li { padding: 7px 9px; border-radius: 6px; background: var(--white); font-size: 13px; }
+    .submit { display: inline-block; background: var(--teal); padding: 5px 10px; border-radius: 6px; margin-top: 8px; color: white; font-size: 13px; font-weight: 750; }
+    .quote { border-left: 3px solid #86a79a; padding-left: 9px; }
+    .student { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line); border-radius: 9px; padding: 10px; font-size: 14px; }
+    .student .badge { background: var(--mint); color: var(--teal); font-size: 12px; padding: 2px 7px; border-radius: 20px; }
+    .prepcard { padding: 12px; border-radius: 10px; background: var(--mint); }
+    .prepcard h3 { margin: 6px 0 8px; font-size: 18px; line-height: 1.35; }
+    .prepcard .tile { background: var(--white); }
+    .rules { margin-top: 15px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); }
+    .rules[open] { padding-bottom: 14px; }
+    .rules .tiles { margin-top: 6px; }
+    .tiles .late { background: var(--rose); color: var(--red); }
+    .loop { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+    .foot { display: flex; gap: 8px 18px; justify-content: space-between; flex-wrap: wrap; color: var(--muted); font-size: 13px; padding-block: 18px 30px; }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; gap: 16px; }
+      .flow::before { left: 7px; }
+      .step { grid-template-columns: 16px minmax(0, 1fr); gap: 4px 10px; }
+      .when { grid-column: 2; padding-top: 0; text-align: left; }
+      .when small { display: inline; margin-left: 7px; }
+      .dot { grid-column: 1; grid-row: 1; width: 12px; height: 12px; margin-top: 7px; }
+      .card { grid-column: 2; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 24px); }
+      .hero { padding: 19px; }
+      .step .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step .tiles .tile:last-child { grid-column: 1 / -1; }
+      .split, .rules .tiles { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; }
+      .wrap { width: 100%; }
+      .hero, .month, .mark, .tag, .tile, .dot, .submit { print-color-adjust: exact; }
+      .jump { display: none; }
+      .step, .rules { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap mast">
+    <div class="brand"><span class="mark" aria-hidden="true">陪</span> Paidi</div>
+    <div class="subtitle">1:1 教练流程 · 示例版</div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">教练的一周</h1>
+        <p>跟着虚构学员小林，从建档走到下一节课。</p>
+      </div>
+      <figure class="month">
+        <figcaption>四个月计划 · 小林目前在 M1</figcaption>
+        <ol class="months" aria-label="月度里程碑">
+          <li aria-current="step">M1</li><li>M2</li><li>M3</li><li>M4</li>
+        </ol>
+        <strong>本月目标 · 独立点餐、说清忌口</strong>
+      </figure>
+    </section>
+    <nav class="jump" aria-label="流程环节">
+      <a href="#intake">建档</a><a href="#class">上课</a><a href="#review">课后评估</a><a href="#practice">学员练习</a><a href="#prep">下节备课</a><a href="#rules">待办规则</a>
+    </nav>
+
+    <ol class="flow" aria-label="按时间阅读教练流程">
+      <li class="step" id="intake">
+        <p class="when">首次上课前<small>每位学员一次</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>先建档，摸底定目标</h2>
+          <div class="tiles visual">
+            <div class="tile"><small>教练填写</small><strong>中文基础与目标</strong></div>
+            <div class="tile"><small>教练记录</small><strong>中文样本</strong></div>
+            <div class="tile"><small>教练敲定</small><strong>学习路线</strong></div>
+          </div>
+          <p class="spacer"><span class="tag ai">AI</span> 先出入学初评，教练可手动调分。</p>
+        </article>
+      </li>
+
+      <li class="step" id="class">
+        <p class="when">周一 · 21:00<small>本节下课</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>下课后，待办提醒你做评估</h2>
+          <div class="split visual">
+            <div><span class="tag auto">Paidi</span><p>提醒教练做课后评估</p></div>
+            <div><span class="tag ai">AI</span><p>逐字稿出来后，理出草稿和课堂证据</p></div>
+          </div>
+          <details class="spacer"><summary>逐字稿没出来怎么办？</summary><p>可以点重试，或直接手写评估和作业。</p></details>
+        </article>
+      </li>
+
+      <li class="step" id="review">
+        <p class="when">周二 · 10:00<small>课后 13 小时</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>回看课堂，定下评估和作业</h2>
+          <p>先核实学员和带课教练，再看表现与证据。</p>
+          <div class="tiles visual">
+            <div class="tile"><small>本课重点</small><strong>点餐、说清忌口</strong></div>
+            <div class="tile"><small>对话表现</small><strong>能点餐，忌口要提醒</strong></div>
+            <div class="tile"><small>下一步</small><strong>主动说清忌口</strong></div>
+          </div>
+          <details class="spacer"><summary>看课堂原话证据</summary><p class="quote">18:42 · 小林：「我想要一碗面。」老师追问能不能吃辣，他才补充。「写作」这节没练到，沿用上次记录。</p></details>
+          <div class="preview">
+            <strong><span class="tag coach">教练</span> 先预览，一次提交两项</strong>
+            <ul class="preview-list"><li><b>确认评估</b><small>更新学员档案</small></li><li><b>发送作业</b><small>练习说出两种忌口</small></li></ul>
+            <span class="submit">确认评估并发送作业</span>
+          </div>
+          <details class="spacer"><summary>想自己改或重写？</summary><p>评估、作业、备课三处都能直接改，或让 AI 按说明重写。签核后再改，由主管教练复核把关并保留版本。</p></details>
+        </article>
+      </li>
+
+      <li class="step" id="practice">
+        <p class="when">两节课之间<small>学员练习</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>小林练作业，教练看进度</h2>
+          <div class="student visual"><strong>练习说出两种忌口</strong><span class="badge">已交 1 项</span><span>另 1 项由教练决定要不要留到下周</span></div>
+        </article>
+      </li>
+
+      <li class="step" id="prep">
+        <p class="when">周六 · 21:00<small>开课前 48 小时提醒</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>备课，只挑一个目标来练</h2>
+          <p>评估确认后就能备课。Paidi 带入已确认的计划目标，教练也可以补一句，或继续练上月还没达到的目标。</p>
+          <div class="prepcard visual">
+            <span class="tag coach">教练选定 · M1</span>
+            <h3>独立点餐并说清忌口</h3>
+            <div class="tiles" aria-label="AI 生成的备课卡">
+              <div class="tile"><small>AI 建议活动</small><strong>模拟点餐</strong></div>
+              <div class="tile"><small>建议时长</small><strong>8 分钟</strong></div>
+              <div class="tile"><small>一个观察点</small><strong>会不会主动说忌口</strong></div>
+            </div>
+            <span class="submit">确认这份备课</span>
+          </div>
+        </article>
+      </li>
+
+      <li class="step" id="next">
+        <p class="when">下周一 · 21:00<small>下一节开课</small></p><span class="dot" aria-hidden="true"></span>
+        <article class="card">
+          <h2>照着备课卡上课</h2>
+          <div class="loop visual"><span>模拟点餐</span><span aria-hidden="true">→</span><span>看他能不能主动说忌口</span><span aria-hidden="true">→</span><a href="#review">课堂表现带回下次课后评估</a></div>
+        </article>
+      </li>
+    </ol>
+
+    <details class="rules" id="rules">
+      <summary>！待办什么时候提醒、标红？</summary>
+      <div class="tiles">
+        <div class="tile"><small>下一节课前 48 小时</small><strong>提醒备课</strong></div>
+        <div class="tile late"><small>下一节课前 24 小时</small><strong>备课还没确认，标红置顶</strong></div>
+        <div class="tile late"><small>本节课后 24 小时</small><strong>评估还没确认，标红置顶</strong></div>
+      </div>
+      <p>要跟进的事留在你的待办里。学员没做完的练习，由教练决定哪些留到下周。</p>
+    </details>
+    <footer class="foot"><span>流程示例 · 文中「小林」为虚构学员</span><span>Paidi 1:1 教练周流程</span></footer>
+  </main>
+</body>
+</html>
